@@ -12,12 +12,12 @@
 ## 方案2
 1. 函数静态绑定，即指实现当前会用到的一种计算方法。
 2. 类似alt的实现，自己维护一套device的数据结构EcT和FpT
-
-- 使用CGBN实现device端FpT基础的add、sub、mul、sqr方法
-- 实现device端EcT的add方法
-- 实现上层的reduce_sum等kernel函数
+  - 使用CGBN实现device端FpT基础的add、sub、mul、sqr方法
+  - 实现device端EcT的add方法
+  - 实现上层的reduce_sum等kernel函数
 
 **对比**
+
 方案1，与当前的host端的设计方案一致，更好扩展，代码调用路径基本一致，更好理解，但是把这4个类作为device端的数据结构会有冗余，因为有一些数据可能GPU用不。
 方案2，gpu实现作为独立模块，更好维护，设计单独的数据结构，结构更简单，对后面需要动态实现其他方案可能不太好扩展。
 
